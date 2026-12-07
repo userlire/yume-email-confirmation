@@ -8,7 +8,9 @@
   <title>Yume — подтверждение почты</title>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -65,6 +67,23 @@
       line-height: 1.7;
     }
 
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 28px;
+      border-radius: 10px;
+      background: #A94F4F;
+      color: #F1EBDD;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .note {
+      margin-top: 20px;
+      color: #85857D;
+      font-size: 13px;
+    }
+
     .footer {
       margin-top: 42px;
       color: #77776F;
@@ -72,21 +91,8 @@
       letter-spacing: 2px;
     }
 
-    .note {
-      margin-top: 18px;
-      font-size: 13px;
-      color: #77776F;
-    }
-
-    a {
-      display: inline-block;
-      margin-top: 28px;
-      padding: 15px 28px;
-      border-radius: 10px;
-      background: #A94F4F;
-      color: #F1EBDD;
-      font-size: 14px;
-      text-decoration: none;
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
@@ -101,14 +107,14 @@
 
     <p id="description">
       Твой адрес электронной почты успешно подтверждён.
-      Теперь ты можешь вернуться в Yume и войти в свой аккаунт.
+      Теперь можно вернуться в Yume и войти в свой аккаунт.
     </p>
 
     <a href="yume://" id="openApp">Открыть Yume</a>
 
-    <p class="note" id="note">
-      Если ты открыл это письмо на компьютере, просто вернись
-      к приложению Yume на своём устройстве.
+    <p class="note hidden" id="desktopNote">
+      Подтверждение завершено. Теперь можешь вернуться
+      в приложение Yume на своём устройстве и войти в аккаунт.
     </p>
 
     <div class="footer">МЕЧТА ГДЕ-ТО БЛИЗКО</div>
@@ -117,16 +123,34 @@
   <script>
     const params = new URLSearchParams(window.location.search);
 
-    if (params.get('status') === 'error') {
-      document.getElementById('symbol').textContent = '!';
-      document.getElementById('title').textContent =
-        'Не удалось подтвердить почту';
+    const symbol = document.getElementById('symbol');
+    const title = document.getElementById('title');
+    const description = document.getElementById('description');
+    const openApp = document.getElementById('openApp');
+    const desktopNote = document.getElementById('desktopNote');
 
-      document.getElementById('description').textContent =
+    if (params.get('status') === 'error') {
+      symbol.textContent = '!';
+      title.textContent = 'Не удалось подтвердить почту';
+
+      description.textContent =
         'Ссылка устарела, уже использована или недействительна. Запроси новое письмо в приложении Yume.';
 
-      document.getElementById('openApp').style.display = 'none';
-      document.getElementById('note').style.display = 'none';
+      openApp.classList.add('hidden');
+    } else {
+      const userAgent = navigator.userAgent || '';
+
+      const isMobile =
+        /iPhone|iPod|Android|Mobile|Windows Phone/i.test(userAgent);
+
+      const isTablet =
+        /iPad|Tablet/i.test(userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      if (!isMobile && !isTablet) {
+        openApp.classList.add('hidden');
+        desktopNote.classList.remove('hidden');
+      }
     }
   </script>
 </body>
