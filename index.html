@@ -67,8 +67,9 @@
       line-height: 1.7;
     }
 
-    a {
-      display: inline-block;
+    /* Кнопка скрыта по умолчанию */
+    #openApp {
+      display: none;
       margin-top: 30px;
       padding: 15px 28px;
       border-radius: 10px;
@@ -76,6 +77,11 @@
       color: #F1EBDD;
       font-size: 14px;
       text-decoration: none;
+    }
+
+    /* Показываем только на мобильных устройствах */
+    #openApp.visible {
+      display: inline-block;
     }
 
     .note {
@@ -112,7 +118,7 @@
 
     <a href="yume://" id="openApp">Открыть Yume</a>
 
-    <p class="note hidden" id="desktopNote">
+    <p class="note" id="desktopNote">
       Подтверждение завершено. Теперь можешь вернуться
       в приложение Yume на своём устройстве и войти в аккаунт.
     </p>
@@ -136,20 +142,21 @@
       description.textContent =
         'Ссылка устарела, уже использована или недействительна. Запроси новое письмо в приложении Yume.';
 
-      openApp.classList.add('hidden');
+      desktopNote.classList.add('hidden');
     } else {
-      const userAgent = navigator.userAgent || '';
+      const ua = navigator.userAgent || '';
 
       const isMobile =
-        /iPhone|iPod|Android|Mobile|Windows Phone/i.test(userAgent);
+        /iPhone|iPod|Android|Mobile|Windows Phone/i.test(ua);
 
       const isTablet =
-        /iPad|Tablet/i.test(userAgent) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        /iPad|Tablet/i.test(ua) ||
+        (navigator.platform === 'MacIntel' &&
+         navigator.maxTouchPoints > 1);
 
-      if (!isMobile && !isTablet) {
-        openApp.classList.add('hidden');
-        desktopNote.classList.remove('hidden');
+      if (isMobile || isTablet) {
+        openApp.classList.add('visible');
+        desktopNote.classList.add('hidden');
       }
     }
   </script>
