@@ -8,9 +8,7 @@
   <title>Yume — подтверждение почты</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -67,22 +65,28 @@
       line-height: 1.7;
     }
 
+    .footer {
+      margin-top: 42px;
+      color: #77776F;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #77776F;
+    }
+
     a {
       display: inline-block;
-      margin-top: 30px;
+      margin-top: 28px;
       padding: 15px 28px;
       border-radius: 10px;
       background: #A94F4F;
       color: #F1EBDD;
       font-size: 14px;
       text-decoration: none;
-    }
-
-    .footer {
-      margin-top: 42px;
-      color: #77776F;
-      font-size: 10px;
-      letter-spacing: 2px;
     }
   </style>
 </head>
@@ -97,10 +101,15 @@
 
     <p id="description">
       Твой адрес электронной почты успешно подтверждён.
-      Теперь можно вернуться в Yume и войти в свой аккаунт.
+      Теперь ты можешь вернуться в Yume и войти в свой аккаунт.
     </p>
 
     <a href="yume://" id="openApp">Открыть Yume</a>
+
+    <p class="note" id="note">
+      Если ты открыл это письмо на компьютере, просто вернись
+      к приложению Yume на своём устройстве.
+    </p>
 
     <div class="footer">МЕЧТА ГДЕ-ТО БЛИЗКО</div>
   </main>
@@ -117,6 +126,7 @@
         'Ссылка устарела, уже использована или недействительна. Запроси новое письмо в приложении Yume.';
 
       document.getElementById('openApp').style.display = 'none';
+      document.getElementById('note').style.display = 'none';
     }
   </script>
 </body>
