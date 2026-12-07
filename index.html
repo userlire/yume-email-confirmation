@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#171817">
-  <title>Yume — подтверждение почты</title>
+  <title>Yume — почта подтверждена</title>
 
   <style>
     * {
@@ -27,7 +27,7 @@
     .container {
       width: 100%;
       max-width: 440px;
-      padding: 42px 30px;
+      padding: 46px 32px 38px;
       text-align: center;
       background: #242522;
       border: 1px solid #393A35;
@@ -35,21 +35,24 @@
     }
 
     .logo {
-      margin-bottom: 36px;
+      margin-bottom: 38px;
       font-family: Georgia, serif;
       font-size: 34px;
+      font-weight: 400;
       letter-spacing: 1px;
+      color: #F1EBDD;
     }
 
     .symbol {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 26px;
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 28px;
       display: flex;
       align-items: center;
       justify-content: center;
       border: 1px solid #A94F4F;
       border-radius: 50%;
+      background: #302523;
       color: #C77B76;
       font-size: 30px;
     }
@@ -57,20 +60,35 @@
     h1 {
       margin: 0 0 16px;
       font-size: 24px;
+      line-height: 1.3;
       font-weight: 500;
+      color: #F1EBDD;
     }
 
-    p {
+    .description {
       margin: 0;
       color: #A6A397;
       font-size: 15px;
       line-height: 1.7;
     }
 
-    /* Кнопка скрыта по умолчанию */
+    .divider {
+      width: 44px;
+      height: 1px;
+      margin: 30px auto;
+      background: #6A3938;
+    }
+
+    .instruction {
+      margin: 0;
+      color: #A6A397;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
     #openApp {
       display: none;
-      margin-top: 30px;
+      margin-top: 28px;
       padding: 15px 28px;
       border-radius: 10px;
       background: #A94F4F;
@@ -79,15 +97,8 @@
       text-decoration: none;
     }
 
-    /* Показываем только на мобильных устройствах */
     #openApp.visible {
       display: inline-block;
-    }
-
-    .note {
-      margin-top: 20px;
-      color: #85857D;
-      font-size: 13px;
     }
 
     .footer {
@@ -111,16 +122,17 @@
 
     <h1 id="title">Почта подтверждена</h1>
 
-   <p id="description">
-     Твой адрес электронной почты успешно подтверждён.
-   </p>
+    <p class="description" id="description">
+      Твой адрес электронной почты успешно подтверждён.
+    </p>
+
+    <div class="divider" id="divider"></div>
+
+    <p class="instruction" id="instruction">
+      Теперь можешь вернуться в приложение Yume на своём устройстве и войти в аккаунт.
+    </p>
 
     <a href="yume://" id="openApp">Открыть Yume</a>
-
-    <p class="note" id="desktopNote">
-      Подтверждение завершено. Теперь можешь вернуться
-      в приложение Yume на своём устройстве и войти в аккаунт.
-    </p>
 
     <div class="footer">МЕЧТА ГДЕ-ТО БЛИЗКО</div>
   </main>
@@ -131,8 +143,9 @@
     const symbol = document.getElementById('symbol');
     const title = document.getElementById('title');
     const description = document.getElementById('description');
+    const instruction = document.getElementById('instruction');
+    const divider = document.getElementById('divider');
     const openApp = document.getElementById('openApp');
-    const desktopNote = document.getElementById('desktopNote');
 
     if (params.get('status') === 'error') {
       symbol.textContent = '!';
@@ -141,7 +154,8 @@
       description.textContent =
         'Ссылка устарела, уже использована или недействительна. Запроси новое письмо в приложении Yume.';
 
-      desktopNote.classList.add('hidden');
+      instruction.classList.add('hidden');
+      divider.classList.add('hidden');
     } else {
       const ua = navigator.userAgent || '';
 
@@ -155,7 +169,7 @@
 
       if (isMobile || isTablet) {
         openApp.classList.add('visible');
-        desktopNote.classList.add('hidden');
+        instruction.classList.add('hidden');
       }
     }
   </script>
