@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171817">
+  <title>Yume — подтверждение почты</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #171817;
+      color: #F1EBDD;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      padding: 42px 30px;
+      text-align: center;
+      background: #242522;
+      border: 1px solid #393A35;
+      border-radius: 22px;
+    }
+
+    .logo {
+      margin-bottom: 36px;
+      font-family: Georgia, serif;
+      font-size: 34px;
+      letter-spacing: 1px;
+    }
+
+    .symbol {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #A94F4F;
+      border-radius: 50%;
+      color: #C77B76;
+      font-size: 30px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    p {
+      margin: 0;
+      color: #A6A397;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 28px;
+      border-radius: 10px;
+      background: #A94F4F;
+      color: #F1EBDD;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .footer {
+      margin-top: 42px;
+      color: #77776F;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="logo">Yume 夢</div>
+
+    <div class="symbol" id="symbol">✓</div>
+
+    <h1 id="title">Почта подтверждена</h1>
+
+    <p id="description">
+      Твой адрес электронной почты успешно подтверждён.
+      Теперь можно вернуться в Yume и войти в свой аккаунт.
+    </p>
+
+    <a href="yume://" id="openApp">Открыть Yume</a>
+
+    <div class="footer">МЕЧТА ГДЕ-ТО БЛИЗКО</div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get('status') === 'error') {
+      document.getElementById('symbol').textContent = '!';
+      document.getElementById('title').textContent =
+        'Не удалось подтвердить почту';
+
+      document.getElementById('description').textContent =
+        'Ссылка устарела, уже использована или недействительна. Запроси новое письмо в приложении Yume.';
+
+      document.getElementById('openApp').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
